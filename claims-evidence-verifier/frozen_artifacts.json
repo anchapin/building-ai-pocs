@@ -1,0 +1,38 @@
+{
+  "all": [
+    "README.md",
+    "address-to-bem-roofer/REPORT.md",
+    "check-answerable/REPORT.md",
+    "code-mode-mcp/REPORT.md",
+    "drawing-verifier/REPORT.md",
+    "federated-calibration/REPORT.md",
+    "generative-ui-diagnostic-lens/REPORT.md",
+    "generative-ui-sweep-panel/REPORT.md",
+    "media-qa-gate/REPORT.md",
+    "neural-operator-surrogate/REPORT.md",
+    "pysr-symbolic-surrogate/REPORT.md",
+    "saturn-interval-energy/REPORT.md",
+    "smt-contract-checking/REPORT.md",
+    "ss-dfa-surrogate-poc/REPORT.md",
+    "world-model-hvac-control/REPORT.md",
+    "xias-ui-gates/REPORT.md"
+  ],
+  "clean": [
+    "README.md",
+    "address-to-bem-roofer/REPORT.md",
+    "check-answerable/REPORT.md",
+    "code-mode-mcp/REPORT.md",
+    "drawing-verifier/REPORT.md",
+    "federated-calibration/REPORT.md",
+    "generative-ui-diagnostic-lens/REPORT.md",
+    "generative-ui-sweep-panel/REPORT.md",
+    "media-qa-gate/REPORT.md",
+    "neural-operator-surrogate/REPORT.md",
+    "pysr-symbolic-surrogate/REPORT.md",
+    "smt-contract-checking/REPORT.md",
+    "ss-dfa-surrogate-poc/REPORT.md",
+    "world-model-hvac-control/REPORT.md",
+    "xias-ui-gates/REPORT.md"
+  ],
+  "note": "Frozen pre-registered artifact set for POC 1 (2026-12-31). 16 artifacts: README.md + 15 REPORT.md; 15 are clean under scripts/claimcheck.py, saturn-interval-energy/REPORT.md has a pre-existing missing-claims violation."
+}

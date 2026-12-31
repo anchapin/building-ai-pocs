@@ -1,0 +1,29 @@
+{
+  "note": "Hand adjudication of the six evidence-link findings on the 16 frozen real artifacts (run 2026-12-31). false_flag means the cited evidence is sound under the root README's claim-typing rules and the verifier misfired; true_finding means the bullet lacks evidence the README's rules require.",
+  "flags": {
+    "generative-ui-diagnostic-lens/REPORT.md:194:evidence-vague-source": {
+      "verdict": "true_finding",
+      "reason": "Source is 'the pytest run in this slice.' It names no command line, output, path, URL, ledger count or run id. The claim prose itself carries the command and the '90 passed' output, so the evidence exists in the bullet, but the source clause is vague under the README source definition."
+    },
+    "generative-ui-sweep-panel/REPORT.md:57:evidence-inference-uncited": {
+      "verdict": "true_finding",
+      "reason": "The [inference] bullet gives the ~72% cost share and the recommendation but cites no observation (no source, file, section, table, 'from' or 'above'). README requires an [inference] to cite the observations it is drawn from."
+    },
+    "pysr-symbolic-surrogate/REPORT.md:32:evidence-inference-uncited": {
+      "verdict": "true_finding",
+      "reason": "The [inference] bullet predicts the desktop runner will work but cites no observation in the bullet; MEASUREMENTS.md is cited in the preceding [observed] bullet, not in this one."
+    },
+    "smt-contract-checking/REPORT.md:77:evidence-inference-uncited": {
+      "verdict": "true_finding",
+      "reason": "The [inference] bullet refers to 'one real bug + one contract correction on 8 functions' without a source, file or section pointer to the observed bullets or tools that establish it."
+    },
+    "xias-ui-gates/REPORT.md:814:evidence-inference-uncited": {
+      "verdict": "true_finding",
+      "reason": "The [inference] bullet gives the Phase 1 gate recommendation and a ~72 s wall-time figure without citing the observation, table or file it is drawn from."
+    },
+    "xias-ui-gates/REPORT.md:819:evidence-inference-uncited": {
+      "verdict": "true_finding",
+      "reason": "The [inference] bullet states the lens-surface consequence without a source, file, section or 'above' pointer to the observed gate results."
+    }
+  }
+}

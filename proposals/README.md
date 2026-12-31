@@ -1,6 +1,7 @@
 # Proposals — repository review and six new POC ideas
 
-Date: 2026-12-31. Status: **proposals only** — no code, no results, no verdicts.
+Date: 2026-12-31. Status: **proposals** — five briefs only; proposal 1 is now
+implemented as `claims-evidence-verifier/` (Go (software only)).
 Each brief below follows the repository rules: one narrow question, fixed
 baselines, and a go/no-go gate written before any result is seen. A POC starts
 from its brief as a new slice issue and lands as its own folder with code,
