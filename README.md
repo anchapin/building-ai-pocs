@@ -57,6 +57,12 @@ All artifacts at once (README.md plus every POC's REPORT.md, discovered by glob)
 
 Closing note: the previous "Suggested order" line is withdrawn — it pointed at POCs that are closed. The status board above is the source of truth: every POC is closed except `drawing-verifier/` (**Conditional** — the symbolic-checker half is demonstrated and measured; the VLM second-reader half is deferred, and no Matchline extraction run was performed) plus the two not-started POCs `local-first-building-agent/` (**Not started**) and `photo-to-bem-capture/` (**Not started** — issue #23, folder not yet created). Closed: `ss-dfa-surrogate-poc/` (**No-go**), `retrofit-copilot/` (**Go** — spun out to [anchapin/retrofit-copilot](https://github.com/anchapin/retrofit-copilot)), `neural-operator-surrogate/` (**No-go**), `world-model-hvac-control/` (**No-go**), `federated-calibration/` (**No-go**).
 
+Status note: the table above is stale for the newer POCs — ten folders with their own `REPORT.md` are missing from it (see `proposals/README.md` §1).
+
+## Proposed POCs
+
+Six new POC briefs (question, baselines, pre-registered gate, slice-1 scope) are in [`proposals/`](proposals/README.md). They are proposals only: no code and no verdicts yet.
+
 ## Background
 
 - Zhang et al., "Scalable physical deep learning using optical dynamics with state-skipping training and single-map architecture," *Nature Computational Science*, 5 Nov 2026. doi:10.1038/s43588-026-01075-w
