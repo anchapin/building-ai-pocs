@@ -31,7 +31,8 @@ out-of-range — requires one PySR run on a host where its Julia backend works.
   `MEASUREMENTS.md`, "PySR arm — environment failure record".
 - [inference] The PySR arm is most likely to run unmodified on the desktop
   runner (real disk temp, more RAM): the runner code, the data pipeline, and
-  the install all work up to the Julia precompile/fit step.
+  the install all work up to the Julia precompile/fit step — from the
+  `MEASUREMENTS.md` environment failure record above.
 - [unsupported] The generator's variable-role mapping. The worker could not
   copy the numeric `AshrStdCoeffs` values from Fluxion's
   `part_load_curves.rs` (that clone is outside this POC's room), so — as the

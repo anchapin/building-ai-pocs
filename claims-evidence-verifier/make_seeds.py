@@ -17,7 +17,9 @@ artifact where possible:
   inference-uncited replace an [inference] bullet's text with an uncited claim
 
 Seeds that share a source artifact get separate files under
-seeded/<defect-class>/<source-artifact> (no path collisions).
+seeded/<defect-class>/<source-artifact>.seed (no path collisions; the .seed
+suffix keeps the repository-wide lint, which globs **/REPORT.md, from linting
+intentional defects as if they were POC artifacts).
 
 Usage::
 
@@ -332,7 +334,7 @@ def build_seeds():
             bullet, new_text, meta = picked
             lines = tagged[bullet["line"]]["lines"]
             mutated = _replace_bullet(lines, bullet, new_text)
-            seed_rel = "claims-evidence-verifier/seeded/%s/%s" % (
+            seed_rel = "claims-evidence-verifier/seeded/%s/%s.seed" % (
                 defect_class, artifact)
             counter += 1
             files[seed_rel] = "\n".join(mutated) + "\n"

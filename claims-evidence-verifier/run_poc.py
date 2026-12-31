@@ -66,8 +66,12 @@ def run():
         artifact_abs = os.path.join(REPO_ROOT, seed["source_artifact"])
         origin_dir = os.path.dirname(artifact_abs)
 
-        # Baseline: current shape-only claims lint.
-        baseline_violations = claimcheck.check_file(seed_abs)
+        # Baseline: the repository claims lint (`scripts/claimcheck.py`).
+        # After the wiring slice this includes the four evidence-link rules;
+        # in the Phase 0 run (before wiring) it was the shape-only lint and
+        # caught 0/15.
+        baseline_violations = claimcheck.check_file(
+            seed_abs, origin_dir=origin_dir, repo_root=REPO_ROOT)
         baseline_hit = bool(baseline_violations)
 
         # Prototype: evidence-link verifier.
@@ -149,6 +153,8 @@ def run():
     results = {
         "poc": "claims-evidence-verifier",
         "generated_by": "claims-evidence-verifier/run_poc.py",
+        "baseline_checker": ("scripts/claimcheck.py (shape rules + the four "
+                             "wired evidence-link rules; 0/15 before wiring)"),
         "frozen_artifacts": sorted(manifest_artifacts()),
         "seed_count": len(seed_results),
         "classes": classes,
@@ -193,7 +199,7 @@ def run():
                  "caught" if r["prototype_caught"] else "missed",
                  ",".join(r["prototype_rules"])))
     print()
-    print("Seeds caught: baseline lint %d/%d, prototype %d/%d "
+    print("Seeds caught: scripts/claimcheck.py (wired) %d/%d, prototype %d/%d "
           "(%d/%d classes)"
           % (baseline_caught, len(seed_results), caught_total,
              len(seed_results), len(classes_caught), len(classes)))

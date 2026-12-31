@@ -88,10 +88,10 @@ The two existing not-started POCs (`local-first-building-agent/`,
 
 ## Claims
 
-- [observed] The claims lint checks 16 artifacts and reports 15 clean and 1 violation (`saturn-interval-energy/REPORT.md`, rule `missing-claims`), exit 1 — source: `python3 scripts/lint_claims.py` (run 2026-12-31).
+- [observed] The repo-wide claims lint checks 17 artifacts and reports 16 clean and 1 violation (`saturn-interval-energy/REPORT.md`, rule `missing-claims`), exit 1 — source: `python3 scripts/lint_claims.py` (run 2026-12-31, after wiring the evidence-link checks and adding `claims-evidence-verifier/`).
 - [observed] The root README POC table has 8 rows and the closing note claims all POCs are closed except `drawing-verifier/` plus two not-started POCs — source: `README.md:49-58`.
-- [observed] Ten POC folders with their own reports are missing from the root README table — source: `ls -d */` (18 entries before `proposals/` existed: 17 POC folders plus `scripts/`) compared with `README.md:49-56` (8 rows; `photo-to-bem-capture/` has no folder).
+- [observed] Ten POC folders with their own reports are missing from the root README table (photo-to-bem-capture has no folder) — source: `ls -d */` (18 entries before `proposals/` existed: 17 POC folders plus `scripts/`) compared with `README.md:49-56` (8 rows).
 - [observed] The claims checker accepts any non-space text after `source:` — source: `scripts/claimcheck.py:65` and `scripts/claimcheck.py:103`.
 - [observed] Reproduce commands in two POCs hardcode absolute home paths — source: grep `-rI "/home/" --include="*.md" --include="*.py" --include="*.sh"` (16 matching lines across 9 files; e.g. `code-mode-mcp/README.md:23`, `address-to-bem-roofer/REPORT.md:222`).
-- [inference] The cheap deterministic checks (symbolic verifier, media pixel floor, answerable table) have produced the most reproducible value so far, so the top two ranked ideas are also deterministic and stdlib/offline where possible.
+- [inference] The cheap deterministic checks (symbolic verifier, media pixel floor, answerable table) have produced the most reproducible value so far, so the top two ranked ideas are also deterministic and stdlib/offline where possible — from the observations above.
 - [unsupported] That any of the six ideas will pass its gate — carried as an assumption; this document is a proposal, NOT a premise for any verdict in this artifact.

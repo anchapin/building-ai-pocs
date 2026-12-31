@@ -1,4 +1,5 @@
 {
+  "baseline_checker": "scripts/claimcheck.py (shape rules + the four wired evidence-link rules; 0/15 before wiring)",
   "classes": [
     "bad-line",
     "inference-uncited",
@@ -50,67 +51,14 @@
   },
   "generated_by": "claims-evidence-verifier/run_poc.py",
   "poc": "claims-evidence-verifier",
-  "real_findings": [
-    {
-      "adjudication": "true_finding",
-      "file": "generative-ui-diagnostic-lens/REPORT.md",
-      "key": "generative-ui-diagnostic-lens/REPORT.md:194:evidence-vague-source",
-      "line": 194,
-      "message": "[observed] source shows no path, URL, n= count, run id or backticked command: 'the pytest run in this slice.'",
-      "reason": "Source is 'the pytest run in this slice.' It names no command line, output, path, URL, ledger count or run id. The claim prose itself carries the command and the '90 passed' output, so the evidence exists in the bullet, but the source clause is vague under the README source definition.",
-      "rule": "evidence-vague-source"
-    },
-    {
-      "adjudication": "true_finding",
-      "file": "generative-ui-sweep-panel/REPORT.md",
-      "key": "generative-ui-sweep-panel/REPORT.md:57:evidence-inference-uncited",
-      "line": 57,
-      "message": "[inference] bullet cites no observation",
-      "reason": "The [inference] bullet gives the ~72% cost share and the recommendation but cites no observation (no source, file, section, table, 'from' or 'above'). README requires an [inference] to cite the observations it is drawn from.",
-      "rule": "evidence-inference-uncited"
-    },
-    {
-      "adjudication": "true_finding",
-      "file": "pysr-symbolic-surrogate/REPORT.md",
-      "key": "pysr-symbolic-surrogate/REPORT.md:32:evidence-inference-uncited",
-      "line": 32,
-      "message": "[inference] bullet cites no observation",
-      "reason": "The [inference] bullet predicts the desktop runner will work but cites no observation in the bullet; MEASUREMENTS.md is cited in the preceding [observed] bullet, not in this one.",
-      "rule": "evidence-inference-uncited"
-    },
-    {
-      "adjudication": "true_finding",
-      "file": "smt-contract-checking/REPORT.md",
-      "key": "smt-contract-checking/REPORT.md:77:evidence-inference-uncited",
-      "line": 77,
-      "message": "[inference] bullet cites no observation",
-      "reason": "The [inference] bullet refers to 'one real bug + one contract correction on 8 functions' without a source, file or section pointer to the observed bullets or tools that establish it.",
-      "rule": "evidence-inference-uncited"
-    },
-    {
-      "adjudication": "true_finding",
-      "file": "xias-ui-gates/REPORT.md",
-      "key": "xias-ui-gates/REPORT.md:814:evidence-inference-uncited",
-      "line": 814,
-      "message": "[inference] bullet cites no observation",
-      "reason": "The [inference] bullet gives the Phase 1 gate recommendation and a ~72 s wall-time figure without citing the observation, table or file it is drawn from.",
-      "rule": "evidence-inference-uncited"
-    },
-    {
-      "adjudication": "true_finding",
-      "file": "xias-ui-gates/REPORT.md",
-      "key": "xias-ui-gates/REPORT.md:819:evidence-inference-uncited",
-      "line": 819,
-      "message": "[inference] bullet cites no observation",
-      "reason": "The [inference] bullet states the lens-surface consequence without a source, file, section or 'above' pointer to the observed gate results.",
-      "rule": "evidence-inference-uncited"
-    }
-  ],
+  "real_findings": [],
   "seed_count": 15,
   "seeds": [
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
       "defect_class": "missing-path",
       "expected_rule": "evidence-missing-path",
       "id": "S01",
@@ -118,13 +66,15 @@
       "prototype_rules": [
         "evidence-missing-path"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/missing-path/address-to-bem-roofer/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/address-to-bem-roofer/REPORT.md.seed",
       "source_artifact": "address-to-bem-roofer/REPORT.md",
       "source_line": 120
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
       "defect_class": "missing-path",
       "expected_rule": "evidence-missing-path",
       "id": "S02",
@@ -132,13 +82,15 @@
       "prototype_rules": [
         "evidence-missing-path"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/missing-path/check-answerable/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/check-answerable/REPORT.md.seed",
       "source_artifact": "check-answerable/REPORT.md",
       "source_line": 162
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
       "defect_class": "missing-path",
       "expected_rule": "evidence-missing-path",
       "id": "S03",
@@ -146,13 +98,15 @@
       "prototype_rules": [
         "evidence-missing-path"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/missing-path/code-mode-mcp/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/code-mode-mcp/REPORT.md.seed",
       "source_artifact": "code-mode-mcp/REPORT.md",
       "source_line": 128
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
       "defect_class": "bad-line",
       "expected_rule": "evidence-line-out-of-range",
       "id": "S04",
@@ -160,13 +114,15 @@
       "prototype_rules": [
         "evidence-line-out-of-range"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/bad-line/address-to-bem-roofer/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/address-to-bem-roofer/REPORT.md.seed",
       "source_artifact": "address-to-bem-roofer/REPORT.md",
       "source_line": 120
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
       "defect_class": "bad-line",
       "expected_rule": "evidence-line-out-of-range",
       "id": "S05",
@@ -174,13 +130,15 @@
       "prototype_rules": [
         "evidence-line-out-of-range"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/bad-line/check-answerable/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/check-answerable/REPORT.md.seed",
       "source_artifact": "check-answerable/REPORT.md",
       "source_line": 162
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
       "defect_class": "bad-line",
       "expected_rule": "evidence-line-out-of-range",
       "id": "S06",
@@ -188,7 +146,7 @@
       "prototype_rules": [
         "evidence-line-out-of-range"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/bad-line/code-mode-mcp/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/code-mode-mcp/REPORT.md.seed",
       "source_artifact": "code-mode-mcp/REPORT.md",
       "source_line": 128
     },
@@ -202,7 +160,7 @@
       "prototype_rules": [
         "evidence-number-mismatch"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/check-answerable/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/check-answerable/REPORT.md.seed",
       "source_artifact": "check-answerable/REPORT.md",
       "source_line": 162
     },
@@ -216,7 +174,7 @@
       "prototype_rules": [
         "evidence-number-mismatch"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/code-mode-mcp/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/code-mode-mcp/REPORT.md.seed",
       "source_artifact": "code-mode-mcp/REPORT.md",
       "source_line": 129
     },
@@ -228,16 +186,17 @@
       "id": "S09",
       "prototype_caught": true,
       "prototype_rules": [
-        "evidence-number-mismatch",
-        "evidence-vague-source"
+        "evidence-number-mismatch"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/generative-ui-diagnostic-lens/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/generative-ui-diagnostic-lens/REPORT.md.seed",
       "source_artifact": "generative-ui-diagnostic-lens/REPORT.md",
       "source_line": 190
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
       "defect_class": "source-empty",
       "expected_rule": "evidence-vague-source",
       "id": "S10",
@@ -245,13 +204,15 @@
       "prototype_rules": [
         "evidence-vague-source"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/source-empty/address-to-bem-roofer/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/address-to-bem-roofer/REPORT.md.seed",
       "source_artifact": "address-to-bem-roofer/REPORT.md",
       "source_line": 120
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
       "defect_class": "source-empty",
       "expected_rule": "evidence-vague-source",
       "id": "S11",
@@ -259,13 +220,15 @@
       "prototype_rules": [
         "evidence-vague-source"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/source-empty/check-answerable/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/check-answerable/REPORT.md.seed",
       "source_artifact": "check-answerable/REPORT.md",
       "source_line": 162
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
       "defect_class": "source-empty",
       "expected_rule": "evidence-vague-source",
       "id": "S12",
@@ -273,13 +236,15 @@
       "prototype_rules": [
         "evidence-vague-source"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/source-empty/code-mode-mcp/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/code-mode-mcp/REPORT.md.seed",
       "source_artifact": "code-mode-mcp/REPORT.md",
       "source_line": 128
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
       "defect_class": "inference-uncited",
       "expected_rule": "evidence-inference-uncited",
       "id": "S13",
@@ -287,13 +252,15 @@
       "prototype_rules": [
         "evidence-inference-uncited"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/check-answerable/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/check-answerable/REPORT.md.seed",
       "source_artifact": "check-answerable/REPORT.md",
       "source_line": 167
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
       "defect_class": "inference-uncited",
       "expected_rule": "evidence-inference-uncited",
       "id": "S14",
@@ -301,13 +268,15 @@
       "prototype_rules": [
         "evidence-inference-uncited"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/drawing-verifier/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/drawing-verifier/REPORT.md.seed",
       "source_artifact": "drawing-verifier/REPORT.md",
       "source_line": 693
     },
     {
-      "baseline_lint_caught": false,
-      "baseline_rules": [],
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
       "defect_class": "inference-uncited",
       "expected_rule": "evidence-inference-uncited",
       "id": "S15",
@@ -315,7 +284,7 @@
       "prototype_rules": [
         "evidence-inference-uncited"
       ],
-      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/federated-calibration/REPORT.md",
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/federated-calibration/REPORT.md.seed",
       "source_artifact": "federated-calibration/REPORT.md",
       "source_line": 272
     }
@@ -358,7 +327,7 @@
     }
   ],
   "summary": {
-    "baseline_lint_caught": 0,
+    "baseline_lint_caught": 12,
     "classes_caught": [
       "bad-line",
       "inference-uncited",
@@ -367,13 +336,13 @@
       "source-empty"
     ],
     "classes_total": 5,
-    "real_artifact_findings": 6,
+    "real_artifact_findings": 0,
     "real_false_flags": 0,
-    "real_true_findings": 6,
+    "real_true_findings": 0,
     "real_unadjudicated": 0,
     "seeds_caught": 15,
     "seeds_total": 15,
     "sensitivity_unscoped_number_flags": 7,
-    "wall_time_s": 0.2483
+    "wall_time_s": 0.3153
   }
 }

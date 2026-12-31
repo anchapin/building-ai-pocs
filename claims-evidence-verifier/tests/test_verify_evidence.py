@@ -22,6 +22,10 @@ if POC_DIR not in sys.path:
 
 import verify_evidence as V  # noqa: E402
 import make_seeds  # noqa: E402
+_SCRIPTS_DIR = os.path.join(REPO_ROOT, "scripts")
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+import claimcheck  # noqa: E402
 
 
 def _write(root, rel, text):
@@ -242,11 +246,39 @@ class SeedsAndRepository(unittest.TestCase):
             abs_path = os.path.join(REPO_ROOT, artifact)
             findings = V.check_file(abs_path, origin_dir=os.path.dirname(abs_path),
                                     repo_root=REPO_ROOT)
+            self.assertEqual(findings, [], artifact)
             for f in findings:
                 key = "%s:%d:%s" % (artifact, f["line"], f["rule"])
                 self.assertIn(key, adjudicated, key)
                 self.assertIn(adjudicated[key]["verdict"],
                               ("true_finding", "false_flag"))
+
+    def test_wired_claimcheck_catches_seeds(self):
+        with open(os.path.join(POC_DIR, "seeds.json"), encoding="utf-8") as h:
+            seeds = json.load(h)["seeds"]
+        for seed in seeds:
+            seed_abs = os.path.join(REPO_ROOT, seed["seed_file"])
+            origin = os.path.dirname(
+                os.path.join(REPO_ROOT, seed["source_artifact"]))
+            rules = {v[1] for v in claimcheck.check_file(
+                seed_abs, origin_dir=origin, repo_root=REPO_ROOT)}
+            if seed["expected_rule"] == "evidence-number-mismatch":
+                # The number rule stays prototype-only (not wired).
+                self.assertNotIn(seed["expected_rule"], rules, seed)
+            else:
+                self.assertIn(seed["expected_rule"], rules, seed)
+
+    def test_wired_claimcheck_clean_on_real_artifacts(self):
+        with open(os.path.join(POC_DIR, "frozen_artifacts.json"),
+                  encoding="utf-8") as h:
+            artifacts = json.load(h)["all"]
+        for artifact in artifacts:
+            abs_path = os.path.join(REPO_ROOT, artifact)
+            rules = {v[1] for v in claimcheck.check_file(
+                abs_path, origin_dir=os.path.dirname(abs_path),
+                repo_root=REPO_ROOT)}
+            evidence_rules = {r for r in rules if r.startswith("evidence-")}
+            self.assertEqual(evidence_rules, set(), artifact)
 
 
 if __name__ == "__main__":

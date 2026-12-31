@@ -1,5 +1,5 @@
 {
-  "note": "Hand adjudication of the six evidence-link findings on the 16 frozen real artifacts (run 2026-12-31). false_flag means the cited evidence is sound under the root README's claim-typing rules and the verifier misfired; true_finding means the bullet lacks evidence the README's rules require.",
+  "note": "Hand adjudication of the six evidence-link findings on the 16 frozen real artifacts (Phase 0 run 2026-12-31). false_flag means the cited evidence is sound under the root README's claim-typing rules and the verifier misfired; true_finding means the bullet lacks evidence the README's rules require. All six findings were fixed in the follow-up wiring slice; the entries are kept as the Phase 0 record.",
   "flags": {
     "generative-ui-diagnostic-lens/REPORT.md:194:evidence-vague-source": {
       "verdict": "true_finding",
