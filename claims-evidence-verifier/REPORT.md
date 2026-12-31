@@ -67,8 +67,9 @@ because the number rule is deliberately not wired.
      evidence-link findings on the 16 frozen artifacts;
    - repo-wide `scripts/lint_claims.py`: 17 artifacts checked (README + 16
      REPORT.md), 16 clean, 1 pre-existing violation
-     (`saturn-interval-energy/REPORT.md`, `missing-claims`) — not touched by
-     this slice.
+     (`saturn-interval-energy/REPORT.md`, `missing-claims`) at the wiring
+     step; that section was added afterward, so the lint now reports 17
+     clean, 0 violations, exit 0.
 
 ## Raw table — seeded defects (5 classes × 3 seeds)
 
@@ -162,7 +163,7 @@ is visible, not hidden. The number rule is not wired into
 - `scripts/claimcheck.py` stays advisory: the GitHub workflow is unchanged and still uses `continue-on-error: true`; nothing becomes a required check.
 - The wired lint has its own copy of the four rules (claimcheck stays self-contained, stdlib only, with no import from this POC folder). `scripts/lint_claims.py` and the repo-wide lint now scan 17 artifacts: README plus 16 REPORT.md.
 - The number rule's derivation-cue skip list is a heuristic, not a semantic analysis; it explains the 0 false flags and is the main reason the number rule stays prototype-only.
-- Pre-existing and untouched outside the six bullet fixes: `python3 scripts/lint_claims.py` still exits 1 on `saturn-interval-energy/REPORT.md` (`missing-claims`).
+- The last pre-existing violation is closed: `saturn-interval-energy/REPORT.md` now has a typed `## Claims` section, and `python3 scripts/lint_claims.py` exits 0 with all 17 artifacts clean.
 
 ## Claims
 

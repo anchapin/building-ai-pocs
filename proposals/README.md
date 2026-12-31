@@ -23,13 +23,15 @@ tests, and a `REPORT.md` that leads with one label.
 
 ### Gaps that the new ideas target
 
-1. **Claims lint is shape-only and advisory.**
-   `python3 scripts/lint_claims.py` checked 16 files and reported 15 clean,
-   1 FAIL: `saturn-interval-energy/REPORT.md` has no `## Claims` section
-   (exit 1). The checker also accepts any text after `source:`
-   (`scripts/claimcheck.py:65`, `scripts/claimcheck.py:103`) — it never checks
-   that a cited path exists, that a cited line exists, or that a cited number
-   matches the cited file. That is the gap Idea 1 tests.
+1. **Claims lint was shape-only and advisory (addressed in the follow-up).**
+   At review time `python3 scripts/lint_claims.py` checked 16 files and
+   reported 15 clean, 1 FAIL: `saturn-interval-energy/REPORT.md` had no
+   `## Claims` section (exit 1). The checker also accepted any text after
+   `source:` (`scripts/claimcheck.py:65`, `scripts/claimcheck.py:103`) — it
+   never checked that a cited path exists, that a cited line exists, or that a
+   cited number matches the cited file. That is the gap Idea 1 tested; four
+   evidence-link checks are now wired into `scripts/claimcheck.py`, and the
+   Saturn report now has a typed `## Claims` section. The lint stays advisory.
 2. **The POC status board is stale.**
    The root `README.md` POC table has 8 rows (`README.md:49-56`), and its
    closing note (`README.md:58`) says every POC is closed except
@@ -88,7 +90,7 @@ The two existing not-started POCs (`local-first-building-agent/`,
 
 ## Claims
 
-- [observed] The repo-wide claims lint checks 17 artifacts and reports 16 clean and 1 violation (`saturn-interval-energy/REPORT.md`, rule `missing-claims`), exit 1 — source: `python3 scripts/lint_claims.py` (run 2026-12-31, after wiring the evidence-link checks and adding `claims-evidence-verifier/`).
+- [observed] The repo-wide claims lint checks 17 artifacts, reports 17 clean and 0 violations, exit 0 — source: `python3 scripts/lint_claims.py` (run 2026-12-31, after wiring the evidence-link checks, adding `claims-evidence-verifier/`, and adding a typed `## Claims` section to `saturn-interval-energy/REPORT.md`).
 - [observed] The root README POC table has 8 rows and the closing note claims all POCs are closed except `drawing-verifier/` plus two not-started POCs — source: `README.md:49-58`.
 - [observed] Ten POC folders with their own reports are missing from the root README table (photo-to-bem-capture has no folder) — source: `ls -d */` (18 entries before `proposals/` existed: 17 POC folders plus `scripts/`) compared with `README.md:49-56` (8 rows).
 - [observed] The claims checker accepts any non-space text after `source:` — source: `scripts/claimcheck.py:65` and `scripts/claimcheck.py:103`.

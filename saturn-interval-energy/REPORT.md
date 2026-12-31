@@ -171,3 +171,14 @@ Baselines: persistence scores the event task by last-step kW and forecasts value
 ## Bottom line
 
 On 15-minute REFIT data, a frozen Saturn-20M embedding plus a linear probe does not beat plain raw-feature gradient boosting on regime, anomaly, or event tasks, and it is not competitive as a value forecaster. The encoder is not useless in absolute terms (AUROC 0.86 on the event task, PR-AUC 0.91 pooled on injected anomalies, walk-forward), but nothing in Phase 0 justifies building on it in preference to the baselines. Verdict: Kill. The spike closes here; the data prep, the house mapping, and the motion-code findings remain reusable for any future REFIT work.
+
+## Claims
+
+- [observed] On day windows with the walk-forward split, the Saturn probe loses to the GBM baseline on all three state tasks: occupancy balanced accuracy 0.836 vs 0.890, heating 0.786 vs 0.921, pooled anomaly PR-AUC 0.912 vs 0.996, and event AUROC 0.862 vs 0.898 — source: `metrics.csv:2`, `metrics.csv:4`, `metrics.csv:8`, `metrics.csv:10`, `metrics.csv:22`, `metrics.csv:30`, `metrics.csv:14`, `metrics.csv:16`.
+- [observed] On the held-out home (day windows), the probe loses to GBM on occupancy (0.692 vs 0.972) and pooled anomaly PR-AUC (0.898 vs 0.9997), and wins only on heating (0.973 vs 0.830), where the test segment is 0.956 heating-positive — source: `metrics.csv:5`, `metrics.csv:7`, `metrics.csv:34`, `metrics.csv:42`, `metrics.csv:11`, `metrics.csv:13`.
+- [observed] Value forecasting misses the Go bar on the primary configuration: day walk-forward next-4h CV-RMSE is 101.4 for Saturn vs 82.28 for GBM, and next-day is 59.88 vs 51.99; on the held-out home next-4h is 69.84 vs 49.43; persistence is best on walk-forward next-day at 41.03 and the change-point model is best on held-out next-day at 29.75 — source: `metrics.csv:43`, `metrics.csv:47`, `metrics.csv:59`, `metrics.csv:63`, `metrics.csv:51`, `metrics.csv:55`, `metrics.csv:65`, `metrics.csv:77`.
+- [observed] The held-out-home day event cell did not run because the labels are single-class; it is recorded as not run on that row — source: `metrics.csv:18`.
+- [observed] The pre-registered Kill criterion is that the frozen-embedding probes lose to the raw-feature gradient boosting baseline on at least 2 of the 3 state tasks — source: https://github.com/anchapin/building-ai-pocs/issues/68 (issue #68, quoted in the Verdict section above).
+- [inference] The Kill criterion is met on the primary day walk-forward configuration because the probe loses on occupancy, heating and anomaly, and the value-forecasting Go bar also fails — from the `metrics.csv` rows and observations cited above.
+- [unsupported] That a nonlinear probe head on the frozen embedding would not close the gap to GBM — carried as an assumption; it was not tested in Phase 0 and is NOT a premise for the Kill verdict.
+- [decision] Phase 0 closes under the pre-registered criteria with verdict Kill; the spike closes here — Alex, 2026-12-10.
