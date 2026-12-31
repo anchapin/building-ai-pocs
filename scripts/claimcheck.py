@@ -9,7 +9,8 @@ implementation; this file is a scoped equivalent, written from this repo's own
 specification, so that the README's lint command runs from a fresh clone of
 this repository with nothing installed and no absolute home path.
 
-Rules enforced (exactly the four that README.md enumerates):
+Rules enforced (the four claim-shape rules README.md enumerates, plus the
+four evidence-link rules wired from the claims-evidence-verifier POC):
 
   1. missing-claims       The artifact has no `## Claims` section.
   2. untagged-claim       A bullet inside a `## Claims` section carries none of
@@ -24,6 +25,26 @@ Rules enforced (exactly the four that README.md enumerates):
                           position: a verdict/decision/recommendation section,
                           an ask section, or a line that asks the operator for
                           something or states the verdict.
+
+  Evidence-link rules (same rule names as claims-evidence-verifier):
+
+  5. evidence-missing-path       A path, directory or glob cited by an
+                                 `[observed]` source does not resolve under
+                                 the artifact's directory or the repository
+                                 root (the repository root is inferred from
+                                 this script's location, `scripts/..`).
+  6. evidence-line-out-of-range  A cited `path:line` is past EOF or before
+                                 line 1.
+  7. evidence-vague-source       An `[observed]` source segment has no cited
+                                 path, URL, `n = N`, run/PR id or backticked
+                                 command.
+  8. evidence-inference-uncited  An `[inference]` bullet cites no observation
+                                 (no `source:`, URL, `n = N`, section, file
+                                 name, backticked token, or from/above/cited
+                                 cue).
+
+  The evidence-number-mismatch rule of the POC is NOT wired here: it is noisy
+  on the real reports (derived statistics are absent from per-seed JSON).
 
 Notes on parsing (documented so the behaviour is not surprising):
 
@@ -43,6 +64,7 @@ Python standard library only.
 """
 
 import argparse
+import glob
 import os
 import re
 import sys
@@ -153,7 +175,209 @@ def verdict_or_ask_section(text):
     return bool(VERDICT_HEADING_RE.search(text) or ASK_HEADING_RE.search(text))
 
 
-def check_file(path):
+# --- evidence-link checks (wired from the claims-evidence-verifier POC) ------
+
+_PATH_EXT = (r"(?:py|md|json|jsonl|csv|tsv|txt|ya?ml|sh|js|ts|jsx|mjs|html|"
+              r"pt|npz|png|gpkg|las|laz|cfg|ini|toml)")
+_PATH_SCAN_RE = re.compile(
+    r"(?<![\w/~.])([A-Za-z0-9_][A-Za-z0-9_./-]*\." + _PATH_EXT
+    + r")(?::(\d+))?")
+_PATH_FULL_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*\." + _PATH_EXT + r"$")
+_GLOB_FULL_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./*-]*\*[A-Za-z0-9_./*-]*"
+                           r"\." + _PATH_EXT + r"$")
+_BACKTICK_RE = re.compile(r"`([^`\n]+)`")
+_SOURCE_MARKER_RE = re.compile(r"\bsources?\s*:\s*", re.IGNORECASE)
+_COMMAND_WORDS = frozenset({
+    "python", "python3", "pytest", "git", "docker", "ls", "find", "grep",
+    "cat", "curl", "wget", "pip", "pip3", "bash", "sh", "node", "npm",
+    "make", "roofer",
+})
+_INFERENCE_CUE_RE = re.compile(
+    r"sources?\s*:|https?://|\bn\s*=\s*\d+|§|\babove\b|\bcited\b|\bfrom\b|"
+    r"`[^`]+`|\b[A-Za-z0-9_][A-Za-z0-9_./-]*\." + _PATH_EXT + r"\b",
+    re.IGNORECASE)
+
+
+def _split_source(text):
+    """Return (tag, claim_text, source_text, has_source_marker)."""
+    m = TAG_RE.match(text)
+    if not m:
+        return None, text, text, False
+    tag = m.group(1).lower()
+    body = m.group(2)
+    sm = _SOURCE_MARKER_RE.search(body)
+    if sm:
+        return tag, body[:sm.start()], body[sm.end():], True
+    return tag, body, body, False
+
+
+def _split_line_suffix(token):
+    m = re.fullmatch(r"(.+):(\d+)", token)
+    if m:
+        return m.group(1), int(m.group(2))
+    return token, None
+
+
+def _extract_refs(segment):
+    """Extract cited path-like refs from a text segment."""
+    refs = []
+    seen = set()
+
+    def add(token, line, kind):
+        key = (token, line, kind)
+        if key not in seen:
+            seen.add(key)
+            refs.append({"token": token, "line": line, "kind": kind})
+
+    for m in _BACKTICK_RE.finditer(segment):
+        content = m.group(1).strip()
+        if not content or any(ch.isspace() for ch in content):
+            continue
+        token, line = _split_line_suffix(content)
+        if token.endswith("/") and re.search(r"[A-Za-z0-9_.-]", token):
+            add(token, line, "dir")
+        elif _GLOB_FULL_RE.match(token):
+            add(token, line, "glob")
+        elif _PATH_FULL_RE.match(token):
+            add(token, line, "path")
+    for m in _PATH_SCAN_RE.finditer(segment):
+        add(m.group(1), int(m.group(2)) if m.group(2) else None, "path")
+    return refs
+
+
+def _resolve_ref(ref, origin_dir, repo_root):
+    """Resolve a ref under origin_dir first, then repo_root; None if missing."""
+    token = ref["token"].rstrip("/")
+    kind = ref["kind"]
+    if token.startswith("~") or os.path.isabs(token):
+        return None
+    root_abs = os.path.abspath(repo_root)
+    bases = []
+    for base in (origin_dir, repo_root):
+        if base is None:
+            continue
+        base_abs = os.path.abspath(base)
+        if base_abs not in bases:
+            bases.append(base_abs)
+    for base in bases:
+        cand = os.path.normpath(os.path.join(base, token))
+        cand_abs = os.path.abspath(cand)
+        if not (cand_abs == root_abs or cand_abs.startswith(root_abs + os.sep)):
+            continue
+        if kind == "glob":
+            matches = sorted(glob.glob(cand))
+            matches = [m for m in matches
+                       if os.path.abspath(m).startswith(root_abs + os.sep)]
+            if matches:
+                return matches[0]
+        elif os.path.exists(cand):
+            return cand
+    return None
+
+
+def _has_command_token(segment):
+    for m in _BACKTICK_RE.finditer(segment):
+        content = m.group(1).strip()
+        if content and content.split()[0].lower() in _COMMAND_WORDS:
+            return True
+    return False
+
+
+def _has_concrete_source(segment):
+    return bool(URL_RE.search(segment) or LEDGER_COUNT_RE.search(segment)
+                or RUN_ID_RE.search(segment) or _extract_refs(segment)
+                or _has_command_token(segment))
+
+
+def _evidence_bullets(lines):
+    """Yield (line_no, text) for bullets in a `## Claims` section, fences
+    skipped, continuation lines joined."""
+    in_claims = False
+    claims_level = None
+    in_fence = False
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            i += 1
+            continue
+        if in_fence:
+            i += 1
+            continue
+        hm = HEADING_RE.match(line)
+        if hm:
+            level = len(hm.group(1))
+            text = hm.group(2).strip().strip("*_` ").lower()
+            if text == "claims":
+                in_claims = True
+                claims_level = level
+            elif claims_level is not None and level <= claims_level:
+                in_claims = False
+                claims_level = None
+            i += 1
+            continue
+        bm = BULLET_RE.match(line)
+        if in_claims and bm:
+            start = i
+            parts = [bm.group(4).strip()]
+            j = i + 1
+            while j < n:
+                nxt = lines[j]
+                if (not nxt.strip() or BULLET_RE.match(nxt)
+                        or HEADING_RE.match(nxt) or FENCE_RE.match(nxt)):
+                    break
+                parts.append(nxt.strip())
+                j += 1
+            yield start + 1, " ".join(parts)
+            i = j
+            continue
+        i += 1
+
+
+def _evidence_link_violations(path, lines, origin_dir, repo_root):
+    if repo_root is None:
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if origin_dir is None:
+        origin_dir = os.path.dirname(os.path.abspath(path))
+    out = []
+    for line_no, text in _evidence_bullets(lines):
+        tag, _claim, source_seg, _has_marker = _split_source(text)
+        if tag == "observed":
+            for ref in _extract_refs(source_seg):
+                resolved = _resolve_ref(ref, origin_dir, repo_root)
+                if resolved is None:
+                    out.append((line_no, "evidence-missing-path",
+                                "cited path does not resolve: %r"
+                                % ref["token"]))
+                    continue
+                if ref["line"] is not None and os.path.isfile(resolved):
+                    try:
+                        with open(resolved, "r", encoding="utf-8",
+                                  errors="ignore") as handle:
+                            n_lines = sum(1 for _ in handle)
+                    except OSError:
+                        n_lines = None
+                    if n_lines is not None and not (1 <= ref["line"] <= n_lines):
+                        out.append((line_no, "evidence-line-out-of-range",
+                                    "cited line %d is outside %s (%d lines)"
+                                    % (ref["line"],
+                                       os.path.relpath(resolved, repo_root),
+                                       n_lines)))
+            if not _has_concrete_source(source_seg):
+                out.append((line_no, "evidence-vague-source",
+                            "[observed] source shows no path, URL, n= count, "
+                            "run id or backticked command: %r"
+                            % _short(source_seg)))
+        elif tag == "inference":
+            if not _INFERENCE_CUE_RE.search(text):
+                out.append((line_no, "evidence-inference-uncited",
+                            "[inference] bullet cites no observation"))
+    return out
+
+
+def check_file(path, origin_dir=None, repo_root=None):
     """Return a list of (line_no, rule, message) violations for one artifact."""
     with open(path, "r", encoding="utf-8") as handle:
         lines = handle.read().splitlines()
@@ -219,6 +443,10 @@ def check_file(path):
                 violations.append((i + 1, "observed-no-source",
                                    "[observed] bullet without a source on the "
                                    "same line: %r" % _short(text)))
+
+    # Rules 5-8: evidence-link checks (wired from claims-evidence-verifier).
+    violations.extend(_evidence_link_violations(path, lines, origin_dir,
+                                                repo_root))
 
     violations.sort(key=lambda v: (v[0], v[1]))
     return violations

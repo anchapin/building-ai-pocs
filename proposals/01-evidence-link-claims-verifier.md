@@ -1,6 +1,6 @@
 # Proposal 1 — Evidence-link claims verifier (claimcheck v2)
 
-Status: Proposed. Type: new POC (repo tooling). Estimated effort: 8–12 h.
+Status: Implemented — Go (software only); see `claims-evidence-verifier/REPORT.md`. Type: new POC (repo tooling). Estimated effort: 8–12 h.
 Needs: Python standard library and this repository only. No LLM, no network.
 
 ## Question
@@ -19,9 +19,10 @@ misses, while flagging at most one of the 16 clean/dirty artifacts today?
 - A claim like `[observed] temperature rose 3.2 C — source: results/run.json`
   passes even when `results/run.json` does not exist, has no such number, or
   the file is from another POC.
-- `python3 scripts/lint_claims.py` currently finds 15 of 16 artifacts clean
-  and one violation (missing Claims section in `saturn-interval-energy/REPORT.md`).
-  The lint is advisory and never blocks a merge.
+- At review time (2026-12-31) `python3 scripts/lint_claims.py` found 15 of 16
+  artifacts clean and one violation (missing Claims section in
+  `saturn-interval-energy/REPORT.md`); the Saturn section and the evidence-link
+  gap are fixed in the follow-up. The lint is advisory and never blocks a merge.
 
 ## Hypotheses
 
@@ -78,6 +79,6 @@ misses, while flagging at most one of the 16 clean/dirty artifacts today?
 ## Claims
 
 - [observed] The claims checker's source test is a regex requiring non-space text after `source:` — source: `scripts/claimcheck.py:65` and `scripts/claimcheck.py:103`.
-- [observed] The repo-wide lint checks 16 artifacts, 15 clean and 1 FAIL (`saturn-interval-energy/REPORT.md`, `missing-claims`), exit 1 — source: `python3 scripts/lint_claims.py` (run 2026-12-31).
+- [observed] The repo-wide lint checks 16 artifacts, 15 clean and 1 FAIL (`saturn-interval-energy/REPORT.md`, `missing-claims`), exit 1 — source: `python3 scripts/lint_claims.py` (run 2026-12-31, before the follow-up fixes).
 - [inference] Because the current lint is shape-only and the artifacts are all in-repo markdown, a deterministic link checker can be measured with seeded mutations and no external data — from the two observations above.
 - [unsupported] That the prototype will reach the Go bar — carried as an assumption; NOT a premise for any verdict in this artifact.

@@ -1,0 +1,348 @@
+{
+  "baseline_checker": "scripts/claimcheck.py (shape rules + the four wired evidence-link rules; 0/15 before wiring)",
+  "classes": [
+    "bad-line",
+    "inference-uncited",
+    "missing-path",
+    "number-mismatch",
+    "source-empty"
+  ],
+  "frozen_artifacts": [
+    "README.md",
+    "address-to-bem-roofer/REPORT.md",
+    "check-answerable/REPORT.md",
+    "code-mode-mcp/REPORT.md",
+    "drawing-verifier/REPORT.md",
+    "federated-calibration/REPORT.md",
+    "generative-ui-diagnostic-lens/REPORT.md",
+    "generative-ui-sweep-panel/REPORT.md",
+    "media-qa-gate/REPORT.md",
+    "neural-operator-surrogate/REPORT.md",
+    "pysr-symbolic-surrogate/REPORT.md",
+    "saturn-interval-energy/REPORT.md",
+    "smt-contract-checking/REPORT.md",
+    "ss-dfa-surrogate-poc/REPORT.md",
+    "world-model-hvac-control/REPORT.md",
+    "xias-ui-gates/REPORT.md"
+  ],
+  "gate": {
+    "conditional": {
+      "false_flag_range": [
+        2,
+        3
+      ],
+      "seed_range": [
+        8,
+        11
+      ],
+      "wall_limit_s": 10.0
+    },
+    "go": {
+      "max_false_flags": 1,
+      "min_classes": 4,
+      "min_seeds_caught": 12,
+      "wall_limit_s": 10.0
+    },
+    "no_go": {
+      "max_seeds_caught": 7,
+      "min_false_flags": 4
+    },
+    "verdict": "Go (software only)"
+  },
+  "generated_by": "claims-evidence-verifier/run_poc.py",
+  "poc": "claims-evidence-verifier",
+  "real_findings": [],
+  "seed_count": 15,
+  "seeds": [
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
+      "defect_class": "missing-path",
+      "expected_rule": "evidence-missing-path",
+      "id": "S01",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-missing-path"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/address-to-bem-roofer/REPORT.md.seed",
+      "source_artifact": "address-to-bem-roofer/REPORT.md",
+      "source_line": 120
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
+      "defect_class": "missing-path",
+      "expected_rule": "evidence-missing-path",
+      "id": "S02",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-missing-path"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/check-answerable/REPORT.md.seed",
+      "source_artifact": "check-answerable/REPORT.md",
+      "source_line": 162
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-missing-path"
+      ],
+      "defect_class": "missing-path",
+      "expected_rule": "evidence-missing-path",
+      "id": "S03",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-missing-path"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/missing-path/code-mode-mcp/REPORT.md.seed",
+      "source_artifact": "code-mode-mcp/REPORT.md",
+      "source_line": 128
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "defect_class": "bad-line",
+      "expected_rule": "evidence-line-out-of-range",
+      "id": "S04",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/address-to-bem-roofer/REPORT.md.seed",
+      "source_artifact": "address-to-bem-roofer/REPORT.md",
+      "source_line": 120
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "defect_class": "bad-line",
+      "expected_rule": "evidence-line-out-of-range",
+      "id": "S05",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/check-answerable/REPORT.md.seed",
+      "source_artifact": "check-answerable/REPORT.md",
+      "source_line": 162
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "defect_class": "bad-line",
+      "expected_rule": "evidence-line-out-of-range",
+      "id": "S06",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-line-out-of-range"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/bad-line/code-mode-mcp/REPORT.md.seed",
+      "source_artifact": "code-mode-mcp/REPORT.md",
+      "source_line": 128
+    },
+    {
+      "baseline_lint_caught": false,
+      "baseline_rules": [],
+      "defect_class": "number-mismatch",
+      "expected_rule": "evidence-number-mismatch",
+      "id": "S07",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-number-mismatch"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/check-answerable/REPORT.md.seed",
+      "source_artifact": "check-answerable/REPORT.md",
+      "source_line": 162
+    },
+    {
+      "baseline_lint_caught": false,
+      "baseline_rules": [],
+      "defect_class": "number-mismatch",
+      "expected_rule": "evidence-number-mismatch",
+      "id": "S08",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-number-mismatch"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/code-mode-mcp/REPORT.md.seed",
+      "source_artifact": "code-mode-mcp/REPORT.md",
+      "source_line": 129
+    },
+    {
+      "baseline_lint_caught": false,
+      "baseline_rules": [],
+      "defect_class": "number-mismatch",
+      "expected_rule": "evidence-number-mismatch",
+      "id": "S09",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-number-mismatch"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/number-mismatch/generative-ui-diagnostic-lens/REPORT.md.seed",
+      "source_artifact": "generative-ui-diagnostic-lens/REPORT.md",
+      "source_line": 190
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
+      "defect_class": "source-empty",
+      "expected_rule": "evidence-vague-source",
+      "id": "S10",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-vague-source"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/address-to-bem-roofer/REPORT.md.seed",
+      "source_artifact": "address-to-bem-roofer/REPORT.md",
+      "source_line": 120
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
+      "defect_class": "source-empty",
+      "expected_rule": "evidence-vague-source",
+      "id": "S11",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-vague-source"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/check-answerable/REPORT.md.seed",
+      "source_artifact": "check-answerable/REPORT.md",
+      "source_line": 162
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-vague-source"
+      ],
+      "defect_class": "source-empty",
+      "expected_rule": "evidence-vague-source",
+      "id": "S12",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-vague-source"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/source-empty/code-mode-mcp/REPORT.md.seed",
+      "source_artifact": "code-mode-mcp/REPORT.md",
+      "source_line": 128
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
+      "defect_class": "inference-uncited",
+      "expected_rule": "evidence-inference-uncited",
+      "id": "S13",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-inference-uncited"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/check-answerable/REPORT.md.seed",
+      "source_artifact": "check-answerable/REPORT.md",
+      "source_line": 167
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
+      "defect_class": "inference-uncited",
+      "expected_rule": "evidence-inference-uncited",
+      "id": "S14",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-inference-uncited"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/drawing-verifier/REPORT.md.seed",
+      "source_artifact": "drawing-verifier/REPORT.md",
+      "source_line": 693
+    },
+    {
+      "baseline_lint_caught": true,
+      "baseline_rules": [
+        "evidence-inference-uncited"
+      ],
+      "defect_class": "inference-uncited",
+      "expected_rule": "evidence-inference-uncited",
+      "id": "S15",
+      "prototype_caught": true,
+      "prototype_rules": [
+        "evidence-inference-uncited"
+      ],
+      "seed_file": "claims-evidence-verifier/seeded/inference-uncited/federated-calibration/REPORT.md.seed",
+      "source_artifact": "federated-calibration/REPORT.md",
+      "source_line": 272
+    }
+  ],
+  "sensitivity_unscoped_number": [
+    {
+      "file": "code-mode-mcp/REPORT.md",
+      "line": 130,
+      "message": "numeric token(s) absent from cited file(s) ['code-mode-mcp/results.json']: 1.165, 1.702"
+    },
+    {
+      "file": "ss-dfa-surrogate-poc/REPORT.md",
+      "line": 225,
+      "message": "numeric token(s) absent from cited file(s) ['ss-dfa-surrogate-poc/results/physics_eval.json']: 1.457, 0.662, 0.041, 0.051"
+    },
+    {
+      "file": "ss-dfa-surrogate-poc/REPORT.md",
+      "line": 226,
+      "message": "numeric token(s) absent from cited file(s) ['ss-dfa-surrogate-poc/results/physics_eval.json']: 2.20"
+    },
+    {
+      "file": "ss-dfa-surrogate-poc/REPORT.md",
+      "line": 227,
+      "message": "numeric token(s) absent from cited file(s) ['ss-dfa-surrogate-poc/results/physics_eval.json']: 0.355, 0.008, 0.271, 0.020, 0.236, 0.007, 1.108, 0.628"
+    },
+    {
+      "file": "ss-dfa-surrogate-poc/REPORT.md",
+      "line": 229,
+      "message": "numeric token(s) absent from cited file(s) ['ss-dfa-surrogate-poc/results/physics_eval.json']: 0.026, 12.5"
+    },
+    {
+      "file": "world-model-hvac-control/REPORT.md",
+      "line": 498,
+      "message": "numeric token(s) absent from cited file(s) ['world-model-hvac-control/results/worldmodel_june_tx_travis_county_neighborhood_resstock-amy2018-2021-release-1-102188_s0-1-2.json']: 42.1"
+    },
+    {
+      "file": "world-model-hvac-control/REPORT.md",
+      "line": 499,
+      "message": "numeric token(s) absent from cited file(s) ['world-model-hvac-control/results/worldmodel_june_tx_travis_county_neighborhood_resstock-amy2018-2021-release-1-102188_s0-1-2_supervisor-rerun.json']: 42.1"
+    }
+  ],
+  "summary": {
+    "baseline_lint_caught": 12,
+    "classes_caught": [
+      "bad-line",
+      "inference-uncited",
+      "missing-path",
+      "number-mismatch",
+      "source-empty"
+    ],
+    "classes_total": 5,
+    "real_artifact_findings": 0,
+    "real_false_flags": 0,
+    "real_true_findings": 0,
+    "real_unadjudicated": 0,
+    "seeds_caught": 15,
+    "seeds_total": 15,
+    "sensitivity_unscoped_number_flags": 7,
+    "wall_time_s": 0.3153
+  }
+}

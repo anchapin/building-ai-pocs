@@ -811,12 +811,12 @@ Totals for the lens surface: G1 **0**, G2 **0**, G3 **0**, G4 **5** (one offende
 - [observed] Gate 4 (horizontal overflow at 390px) is 0 px on all six screens in both themes — unlike the lens renderer's fixture output, the real app does not overflow at 390px; source: results/gates-1-4.json.
 - [observed] Gate 7 counts 878 hex occurrences, 614 classified 'other' (not design tokens, not material swatches) — from `results/gate7-hex-count.json`, a static count over src/components + src/app at the measured commit; source: results/gate7-hex-count.json.
 - [observed] The dominant rendered failures are colour contrast (muted-foreground text at ~3.5:1 against a 4.5:1 requirement) and sub-24px targets, concentrated in project detail and the lookbook editor; source: results/gates-1-4.json.
-- [inference] Because P1 findings appear on every screen, a Phase 1 gate wired into staging-studio's E2E would start red on day one; the gate-set wall-time (~72 s for the measurement pass, plus build/seed) is the ceiling it would add.
+- [inference] Because P1 findings appear on every screen, a Phase 1 gate wired into staging-studio's E2E would start red on day one; the gate-set wall-time (~72 s for the measurement pass, plus build/seed) is the ceiling it would add — from the gate totals and wall-time observations above (REPORT.md raw table; `results/gates-1-4.json`).
 - [unsupported] Nothing here measures gates 5 (keyboard) or 6 (verify-interactive), real-user impact, or XIAS's effect on these numbers; no claim is made about them.
 - [observed] On the lens surface (three fixture cases rendered by `generative-ui-diagnostic-lens/renderer.py`), gates 1–3 measure 0 findings and gate 4 measures 5 (one 520 px chart `viewBox` per chart SVG, above the 280 px viewport); source: results/lens-gates-1-4.json.
 - [observed] The lens renderer emits no interactive elements (no link, button or input, and no interactive role) in these three cases, so gate 3 has nothing to measure on this surface; source: results/lens-gates-1-4.json.
 - [observed] Every colour gate 2 resolves comes from the renderer's own `<style>` block or its SVG `fill`/`stroke` attributes, with the UA defaults `#ffffff` (page background) and `#000000` (body text) assumed where that block sets nothing; source: generative-ui-diagnostic-lens/renderer.py:112.
-- [inference] Because the lens surface fails 1 of gates 1–4 it contributes no Proceed leg under the issue's rule (a surface needs ≥3 failures); the recorded whole-spike verdict rests on the staging-studio screens and is not changed by this section.
+- [inference] Because the lens surface fails 1 of gates 1–4 it contributes no Proceed leg under the issue's rule (a surface needs ≥3 failures); the recorded whole-spike verdict rests on the staging-studio screens and is not changed by this section — from the lens gate observations above (`results/lens-gates-1-4.json`).
 
 ## Deliverables in this folder
 
